@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Special Love Proposal</title>
+
+<style>
+body{
+    background: pink;
+    text-align:center;
+    font-family:Arial;
+    overflow:hidden;
+}
+
+.container{
+    margin-top:100px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:20px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#yes{
+    background-color:#ff4d6d;
+    color:white;
+}
+
+#no{
+    background-color:#555;
+    color:white;
+    position:relative;
+}
+
+#teddy{
+    font-size:80px;
+}
+
+/* floating hearts */
+.heart{
+    position:absolute;
+    color:red;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 id="teddy">🧸💐</h1>
+
+<h2 id="question">"Roses are red, violets are blue, even if there wasn't gravity on Earth, I'd still fall for you".</h2>
+<h2>Will you be my love? ❤️</h2>
+
+<button id="yes" onclick="yesClicked()">Yes ❤️</button>
+<button id="no" onmouseover="moveButton()">No 😢</button>
+
+<h2 id="message"></h2>
+
+</div>
+
+<script>
+
+/* yes button */
+function yesClicked(){
+    document.getElementById("teddy").innerHTML="🧸😊💐";
+    document.getElementById("message").innerHTML="Yay!! Thank you beauty! I love you ❤️";
+}
+
+/* no button escape */
+function moveButton(){
+    var btn=document.getElementById("no");
+    var x=Math.random()*window.innerWidth*0.6;
+    var y=Math.random()*window.innerHeight*0.6;
+
+    btn.style.position="absolute";
+    btn.style.left=x+"px";
+    btn.style.top=y+"px";
+
+    document.getElementById("teddy").innerHTML="🧸💐";
+}
+
+/* floating hearts */
+setInterval(function(){
+    var heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+20)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function(){
+        heart.remove();
+    },5000);
+
+},500);
+
+</script>
+
+</body>
+</html>
